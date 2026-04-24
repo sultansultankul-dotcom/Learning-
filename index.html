@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Describing People — Adjectives</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FAF7F2;
+  --ink: #1a1a1a;
+  --navy: #1B3A6B;
+  --teal: #0D9488;
+  --gold: #D4A64A;
+  --coral: #E36F4C;
+  --rose: #F4E4DD;
+  --sage: #E8EFE6;
+  --sky: #DDE8F0;
+  --butter: #F7EDD5;
+  --muted: #8B8680;
+  --line: rgba(26,26,26,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  min-height: 100vh;
+  color: var(--ink);
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(244,228,221,0.5) 0%, transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(221,232,240,0.4) 0%, transparent 40%);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0, transparent 2px, rgba(0,0,0,0.01) 2px, rgba(0,0,0,0.01) 4px);
+  z-index: 0;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.header { text-align: center; margin-bottom: 22px; }
+.eyebrow {
+  font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 10px; font-weight: 500;
+}
+.eyebrow::before, .eyebrow::after { content: '—'; margin: 0 10px; opacity: 0.4; }
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(30px, 6vw, 40px);
+  font-weight: 600; line-height: 1.05;
+  letter-spacing: -0.02em; color: var(--ink);
+}
+h1 em { font-style: italic; color: var(--coral); font-weight: 400; }
+
+.filters {
+  display: flex; gap: 8px; margin-bottom: 20px;
+  justify-content: center; flex-wrap: wrap;
+}
+.filter-chip {
+  background: white; border: 1px solid var(--line);
+  padding: 7px 16px; border-radius: 99px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 500;
+  cursor: pointer; color: var(--muted);
+  transition: all 0.18s;
+  display: flex; align-items: center; gap: 6px;
+}
+.filter-chip:hover { color: var(--ink); border-color: var(--ink); }
+.filter-chip.active { background: var(--ink); color: white; border-color: var(--ink); }
+.filter-chip .count {
+  background: rgba(0,0,0,0.08); padding: 1px 7px;
+  border-radius: 10px; font-size: 11px; font-weight: 600;
+}
+.filter-chip.active .count { background: rgba(255,255,255,0.2); }
+
+.progress-bar {
+  background: white; border: 1px solid var(--line);
+  border-radius: 99px; padding: 10px 18px;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 22px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+.progress-label { font-size: 13px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.progress-track { flex: 1; height: 5px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--coral), var(--gold));
+  border-radius: 99px; transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.progress-stats {
+  font-family: 'Fraunces', serif; font-size: 15px;
+  font-weight: 600; color: var(--ink); white-space: nowrap;
+}
+
+.card-stage {
+  perspective: 1400px; margin-bottom: 24px;
+  height: 460px; position: relative;
+}
+.card {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+  cursor: pointer;
+}
+.card.flipped { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 24px; padding: 36px 32px;
+  display: flex; flex-direction: column;
+  background: white;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 20px 50px rgba(26,26,26,0.08), 0 40px 80px rgba(26,26,26,0.04);
+  overflow: hidden;
+}
+.card-face::before {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(212,166,74,0.08) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(227,111,76,0.06) 0%, transparent 40%);
+  pointer-events: none;
+}
+.card-back { transform: rotateY(180deg); }
+
+.card-top {
+  display: flex; justify-content: space-between;
+  align-items: center; position: relative; z-index: 2;
+}
+.card-num {
+  font-family: 'Fraunces', serif; font-size: 14px;
+  color: var(--muted); font-weight: 500; letter-spacing: 1px;
+}
+.cat-tag {
+  font-size: 10px; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 4px 10px;
+  border-radius: 99px; font-weight: 700;
+}
+.cat-hair { background: #FEF3C7; color: #92400E; }
+.cat-size { background: #DBEAFE; color: #1E40AF; }
+.cat-age { background: #D1FAE5; color: #065F46; }
+.cat-personality { background: #FCE7F3; color: #9F1239; }
+.cat-mood { background: #EDE9FE; color: #5B21B6; }
+
+.card-visual {
+  flex: 1; display: flex;
+  align-items: center; justify-content: center;
+  position: relative; margin: 8px 0;
+}
+.visual-bg {
+  position: absolute; width: 230px; height: 230px;
+  border-radius: 50%; display: flex;
+  align-items: center; justify-content: center; z-index: 0;
+}
+.visual-emoji {
+  font-size: 110px; line-height: 1;
+  position: relative; z-index: 1;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.1));
+  transition: transform 0.3s ease;
+}
+.card:hover:not(.flipped) .visual-emoji { transform: scale(1.08) rotate(-4deg); }
+
+.word-block { text-align: center; margin-top: 4px; }
+.word-en {
+  font-family: 'Fraunces', serif; font-size: 46px;
+  font-weight: 600; letter-spacing: -0.02em;
+  color: var(--ink); line-height: 1; margin-bottom: 6px;
+}
+.word-phonetic {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 17px; color: var(--muted); letter-spacing: 0.5px;
+}
+
+.opposite-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.front-footer {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-top: 10px;
+  z-index: 2; position: relative;
+}
+.hint-flip {
+  font-size: 12px; color: var(--muted);
+  display: flex; align-items: center; gap: 6px;
+}
+.hint-flip kbd {
+  background: var(--cream); border: 1px solid var(--line);
+  padding: 2px 8px; border-radius: 5px;
+  font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600;
+}
+.audio-btn, .star-btn {
+  background: white; border: 1px solid var(--line);
+  width: 44px; height: 44px; border-radius: 50%;
+  cursor: pointer; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 18px; transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.audio-btn:hover, .star-btn:hover {
+  background: var(--cream); transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.audio-btn.speaking {
+  background: var(--coral); border-color: var(--coral);
+  color: white; animation: pulse 0.8s infinite;
+}
+.star-btn.starred { background: var(--gold); border-color: var(--gold); color: white; }
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+.front-actions { display: flex; gap: 8px; }
+
+.back-top {
+  display: flex; justify-content: space-between;
+  align-items: center; position: relative; z-index: 2;
+}
+.back-badge {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 13px; color: var(--coral); letter-spacing: 0.5px;
+}
+
+.translation-block {
+  text-align: center; margin: 16px 0 14px;
+  position: relative; z-index: 2;
+}
+.translation-label {
+  font-size: 11px; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 10px; font-weight: 500;
+}
+.translation-ru {
+  font-family: 'Fraunces', serif; font-size: 38px;
+  font-weight: 600; color: var(--navy);
+  letter-spacing: -0.01em; line-height: 1.1; margin-bottom: 8px;
+}
+.translation-note { font-size: 13px; color: var(--muted); font-style: italic; }
+
+.opposite-block {
+  background: #F5F1E8;
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 13px;
+}
+.opposite-block .label { color: var(--muted); font-weight: 500; }
+.opposite-block .word {
+  font-family: 'Fraunces', serif;
+  font-weight: 600; color: var(--gold);
+  font-size: 16px;
+}
+.opposite-block .arrow { color: var(--muted); }
+
+.divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 6px 0 12px; position: relative; z-index: 2;
+}
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.divider-text {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 13px; color: var(--muted);
+}
+
+.example-block {
+  background: var(--cream); border-radius: 16px;
+  padding: 16px 20px; position: relative; z-index: 2;
+  margin-bottom: auto; border-left: 3px solid var(--coral);
+}
+.example-en {
+  font-family: 'Fraunces', serif; font-size: 17px;
+  font-weight: 500; color: var(--ink);
+  line-height: 1.4; margin-bottom: 6px;
+}
+.example-en b { color: var(--coral); font-weight: 600; }
+.example-ru {
+  font-size: 13px; color: var(--muted);
+  font-style: italic; line-height: 1.5;
+}
+
+.back-footer {
+  display: flex; justify-content: center; gap: 12px;
+  margin-top: 14px; z-index: 2; position: relative;
+}
+.mark-btn {
+  flex: 1; padding: 12px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: white;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  gap: 6px; transition: all 0.15s; color: var(--ink);
+}
+.mark-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.mark-still { border-color: var(--coral); color: var(--coral); }
+.mark-still:hover { background: var(--coral); color: white; }
+.mark-know { border-color: var(--teal); color: var(--teal); }
+.mark-know:hover { background: var(--teal); color: white; }
+
+.nav-bar {
+  display: flex; gap: 10px; justify-content: space-between;
+  align-items: center; background: white;
+  border: 1px solid var(--line); border-radius: 99px;
+  padding: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+.nav-btn {
+  background: transparent; border: none;
+  padding: 10px 18px; border-radius: 99px;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  font-size: 14px; font-weight: 600;
+  display: flex; align-items: center; gap: 6px;
+  transition: all 0.15s; color: var(--ink);
+}
+.nav-btn:hover:not(:disabled) { background: var(--cream); }
+.nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.nav-btn.flip-btn { background: var(--ink); color: white; padding: 10px 24px; }
+.nav-btn.flip-btn:hover { background: var(--navy); }
+.shuffle-btn {
+  background: var(--butter); border: none;
+  width: 40px; height: 40px; border-radius: 50%;
+  cursor: pointer; font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.shuffle-btn:hover { transform: rotate(180deg); background: var(--gold); color: white; }
+
+.keyboard-hints {
+  margin-top: 16px; display: flex;
+  justify-content: center; gap: 20px;
+  font-size: 11px; color: var(--muted);
+}
+.keyboard-hints kbd {
+  background: white; border: 1px solid var(--line);
+  padding: 2px 8px; border-radius: 5px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; font-weight: 600;
+  color: var(--ink); margin: 0 2px;
+}
+
+.finished-card {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--navy), #0F1B35);
+  border-radius: 24px; padding: 40px;
+  display: none; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; color: white; overflow: hidden;
+}
+.finished-card.visible { display: flex; }
+.finished-card::before {
+  content: ''; position: absolute; top: -60px; right: -60px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,166,74,0.3), transparent 70%);
+}
+.trophy { font-size: 64px; margin-bottom: 12px; }
+.finished-title {
+  font-family: 'Fraunces', serif; font-size: 34px;
+  font-weight: 600; margin-bottom: 8px;
+  letter-spacing: -0.02em; position: relative; z-index: 1;
+}
+.finished-title em { color: var(--gold); font-style: italic; }
+.finished-sub {
+  font-size: 14px; color: rgba(255,255,255,0.65);
+  margin-bottom: 24px; max-width: 420px;
+  line-height: 1.6; position: relative; z-index: 1;
+}
+.finished-stats {
+  display: flex; gap: 20px;
+  margin-bottom: 24px; position: relative; z-index: 1;
+}
+.stat-bubble {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 14px 22px; border-radius: 16px;
+}
+.stat-num {
+  font-family: 'Fraunces', serif; font-size: 28px;
+  font-weight: 600; line-height: 1; margin-bottom: 3px;
+}
+.stat-num.teal { color: #5EEAD4; }
+.stat-num.coral { color: var(--coral); }
+.stat-label {
+  font-size: 11px; color: rgba(255,255,255,0.5);
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.restart-btn {
+  background: var(--gold); color: var(--ink);
+  border: none; padding: 14px 32px; border-radius: 99px;
+  font-family: 'DM Sans', sans-serif; font-size: 15px;
+  font-weight: 700; cursor: pointer;
+  transition: all 0.2s; position: relative; z-index: 1;
+}
+.restart-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,166,74,0.4); }
+
+@media (max-width: 480px) {
+  .card-stage { height: 560px; }
+  .card-face { padding: 26px 22px; }
+  .word-en { font-size: 38px; }
+  .translation-ru { font-size: 30px; }
+  .visual-emoji { font-size: 95px; }
+  .visual-bg { width: 190px; height: 190px; }
+  .nav-btn { padding: 8px 12px; font-size: 13px; }
+  .hint-flip { display: none; }
+  .filter-chip { font-size: 12px; padding: 6px 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="header">
+    <div class="eyebrow">Adjectives for describing people</div>
+    <h1>Describing <em>People</em></h1>
+  </header>
+
+  <div class="filters" id="filters">
+    <button class="filter-chip active" data-cat="all" onclick="filterBy('all')">
+      All <span class="count" id="count-all">0</span>
+    </button>
+    <button class="filter-chip" data-cat="size" onclick="filterBy('size')">
+      📏 Size <span class="count" id="count-size">0</span>
+    </button>
+    <button class="filter-chip" data-cat="hair" onclick="filterBy('hair')">
+      💇 Hair <span class="count" id="count-hair">0</span>
+    </button>
+    <button class="filter-chip" data-cat="age" onclick="filterBy('age')">
+      👤 Age <span class="count" id="count-age">0</span>
+    </button>
+    <button class="filter-chip" data-cat="personality" onclick="filterBy('personality')">
+      😊 Personality <span class="count" id="count-personality">0</span>
+    </button>
+    <button class="filter-chip" data-cat="mood" onclick="filterBy('mood')">
+      💭 Mood <span class="count" id="count-mood">0</span>
+    </button>
+  </div>
+
+  <div class="progress-bar">
+    <span class="progress-label">Progress</span>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:4%"></div></div>
+    <span class="progress-stats" id="progress-stats">1 / 25</span>
+  </div>
+
+  <div class="card-stage" id="stage">
+    <div class="card" id="card" onclick="flipCard(event)">
+
+      <div class="card-face card-front">
+        <div class="card-top">
+          <div class="card-num" id="card-num">№ 01</div>
+          <div class="cat-tag cat-size" id="cat-tag">Size</div>
+        </div>
+        <div class="card-visual">
+          <div class="visual-bg" id="visual-bg"></div>
+          <div class="visual-emoji" id="visual-emoji">📏</div>
+        </div>
+        <div class="word-block">
+          <div class="word-en" id="word-en">tall</div>
+          <div class="word-phonetic" id="word-phonetic">/tɔːl/</div>
+          <div class="opposite-hint" id="opposite-hint"></div>
+        </div>
+        <div class="front-footer">
+          <div class="hint-flip">Tap to flip · <kbd>space</kbd></div>
+          <div class="front-actions">
+            <button class="audio-btn" id="audio-btn" onclick="speakWord(event)" title="Listen">🔊</button>
+            <button class="star-btn" id="star-btn" onclick="toggleStar(event)" title="Mark difficult">☆</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-face card-back">
+        <div class="back-top">
+          <div class="card-num" id="card-num-back">№ 01</div>
+          <div class="back-badge">adjective — прилагательное</div>
+        </div>
+
+        <div class="translation-block">
+          <div class="translation-label">Translation</div>
+          <div class="translation-ru" id="translation-ru">высокий</div>
+          <div class="translation-note" id="translation-note"></div>
+        </div>
+
+        <div class="opposite-block" id="opposite-block" style="display:none">
+          <span class="label">Opposite:</span>
+          <span class="word" id="opposite-word">short</span>
+          <span class="arrow">↔</span>
+          <span style="color:var(--muted); font-style:italic;" id="opposite-ru">низкий</span>
+        </div>
+
+        <div class="divider"><span class="divider-text">example</span></div>
+
+        <div class="example-block">
+          <div class="example-en" id="example-en">He is <b>tall</b>.</div>
+          <div class="example-ru" id="example-ru">Он высокий.</div>
+        </div>
+
+        <div class="back-footer">
+          <button class="mark-btn mark-still" onclick="markCard('learning', event)">
+            🔄 Still learning
+          </button>
+          <button class="mark-btn mark-know" onclick="markCard('known', event)">
+            ✓ I know it
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="finished-card" id="finished">
+      <div class="trophy">🎉</div>
+      <h2 class="finished-title">Well <em>done!</em></h2>
+      <p class="finished-sub">You went through all the cards. Practice daily — that's the secret to remembering new words!</p>
+      <div class="finished-stats">
+        <div class="stat-bubble">
+          <div class="stat-num teal" id="known-count">0</div>
+          <div class="stat-label">I know</div>
+        </div>
+        <div class="stat-bubble">
+          <div class="stat-num coral" id="learning-count">0</div>
+          <div class="stat-label">Learning</div>
+        </div>
+      </div>
+      <button class="restart-btn" onclick="restartDeck()">Start again →</button>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="nav-btn" id="prev-btn" onclick="prevCard()">←&nbsp;Prev</button>
+    <button class="nav-btn flip-btn" onclick="flipCard()">Flip</button>
+    <button class="shuffle-btn" onclick="shuffleDeck()" title="Shuffle">🔀</button>
+    <button class="nav-btn" id="next-btn" onclick="nextCard()">Next&nbsp;→</button>
+  </div>
+
+  <div class="keyboard-hints">
+    <span><kbd>←</kbd><kbd>→</kbd> navigate</span>
+    <span><kbd>space</kbd> flip</span>
+    <span><kbd>s</kbd> sound</span>
+  </div>
+</div>
+
+<script>
+const VOCAB = [
+  // ═══ SIZE (рост и телосложение) ═══
+  { cat:"size", en:"tall", ph:"/tɔːl/", ru:"высокий", note:"о росте человека", emoji:"📏", color:"#DBEAFE",
+    opp:"short", opp_ru:"низкий",
+    ex_en:'He is very <b>tall</b>.', ex_ru:"Он очень высокий." },
+  { cat:"size", en:"short", ph:"/ʃɔːt/", ru:"низкий / короткий", note:"о росте или длине", emoji:"📐", color:"#DBEAFE",
+    opp:"tall", opp_ru:"высокий",
+    ex_en:'She is <b>short</b> but strong.', ex_ru:"Она низкая, но сильная." },
+  { cat:"size", en:"slim", ph:"/slɪm/", ru:"стройный", note:"вежливо, позитивно", emoji:"🕴️", color:"#DBEAFE",
+    opp:"chubby", opp_ru:"пухлый",
+    ex_en:'She has a <b>slim</b> figure.', ex_ru:"У неё стройная фигура." },
+  { cat:"size", en:"thin", ph:"/θɪn/", ru:"худой", note:"нейтральное слово", emoji:"🦴", color:"#DBEAFE",
+    opp:"fat", opp_ru:"полный",
+    ex_en:'He is tall and <b>thin</b>.', ex_ru:"Он высокий и худой." },
+  { cat:"size", en:"athletic", ph:"/æθˈletɪk/", ru:"спортивный", note:"о телосложении", emoji:"💪", color:"#DBEAFE",
+    opp:"", opp_ru:"",
+    ex_en:'He has an <b>athletic</b> build.', ex_ru:"У него спортивное телосложение." },
+  { cat:"size", en:"strong", ph:"/strɒŋ/", ru:"сильный", note:"", emoji:"🏋️", color:"#DBEAFE",
+    opp:"weak", opp_ru:"слабый",
+    ex_en:'My brother is very <b>strong</b>.', ex_ru:"Мой брат очень сильный." },
+
+  // ═══ HAIR ═══
+  { cat:"hair", en:"long", ph:"/lɒŋ/", ru:"длинный", note:"чаще о волосах", emoji:"💇‍♀️", color:"#FEF3C7",
+    opp:"short", opp_ru:"короткий",
+    ex_en:'She has <b>long</b> hair.', ex_ru:"У неё длинные волосы." },
+  { cat:"hair", en:"curly", ph:"/ˈkɜːli/", ru:"кудрявый", note:"", emoji:"👩‍🦱", color:"#FEF3C7",
+    opp:"straight", opp_ru:"прямой",
+    ex_en:'She has <b>curly</b> hair.', ex_ru:"У неё кудрявые волосы." },
+  { cat:"hair", en:"straight", ph:"/streɪt/", ru:"прямые", note:"о волосах", emoji:"👩", color:"#FEF3C7",
+    opp:"curly", opp_ru:"кудрявые",
+    ex_en:'He has <b>straight</b> dark hair.', ex_ru:"У него прямые тёмные волосы." },
+  { cat:"hair", en:"dark", ph:"/dɑːk/", ru:"тёмный", note:"о волосах, коже, глазах", emoji:"🌑", color:"#FEF3C7",
+    opp:"light", opp_ru:"светлый",
+    ex_en:'My sister has <b>dark</b> hair.', ex_ru:"У моей сестры тёмные волосы." },
+  { cat:"hair", en:"blonde", ph:"/blɒnd/", ru:"светлые (блонд)", note:"только о волосах", emoji:"👱‍♀️", color:"#FEF3C7",
+    opp:"dark", opp_ru:"тёмный",
+    ex_en:'Her daughter is <b>blonde</b>.', ex_ru:"Её дочь блондинка." },
+
+  // ═══ AGE (возраст) ═══
+  { cat:"age", en:"young", ph:"/jʌŋ/", ru:"молодой", note:"", emoji:"🧑", color:"#D1FAE5",
+    opp:"old", opp_ru:"старый",
+    ex_en:'She looks very <b>young</b>.', ex_ru:"Она выглядит очень молодой." },
+  { cat:"age", en:"old", ph:"/əʊld/", ru:"старый / пожилой", note:"", emoji:"👴", color:"#D1FAE5",
+    opp:"young", opp_ru:"молодой",
+    ex_en:'My grandfather is <b>old</b> but active.', ex_ru:"Мой дедушка старый, но активный." },
+  { cat:"age", en:"middle-aged", ph:"/ˈmɪdl eɪdʒd/", ru:"средних лет", note:"около 40–60", emoji:"👨‍💼", color:"#D1FAE5",
+    opp:"", opp_ru:"",
+    ex_en:'He is a <b>middle-aged</b> man.', ex_ru:"Он мужчина средних лет." },
+  { cat:"age", en:"elderly", ph:"/ˈeldəli/", ru:"пожилой", note:"вежливое слово вместо old", emoji:"👵", color:"#D1FAE5",
+    opp:"young", opp_ru:"молодой",
+    ex_en:'An <b>elderly</b> woman sat near me.', ex_ru:"Рядом со мной села пожилая женщина." },
+
+  // ═══ PERSONALITY (характер) ═══
+  { cat:"personality", en:"kind", ph:"/kaɪnd/", ru:"добрый", note:"", emoji:"🥰", color:"#FCE7F3",
+    opp:"rude", opp_ru:"грубый",
+    ex_en:'My mother is very <b>kind</b>.', ex_ru:"Моя мама очень добрая." },
+  { cat:"personality", en:"friendly", ph:"/ˈfrendli/", ru:"дружелюбный", note:"", emoji:"🤝", color:"#FCE7F3",
+    opp:"unfriendly", opp_ru:"недружелюбный",
+    ex_en:'He is a <b>friendly</b> person.', ex_ru:"Он дружелюбный человек." },
+  { cat:"personality", en:"funny", ph:"/ˈfʌni/", ru:"смешной", note:"", emoji:"😂", color:"#FCE7F3",
+    opp:"serious", opp_ru:"серьёзный",
+    ex_en:'My uncle is really <b>funny</b>.', ex_ru:"Мой дядя очень смешной." },
+  { cat:"personality", en:"smart", ph:"/smɑːt/", ru:"умный", note:"", emoji:"🧠", color:"#FCE7F3",
+    opp:"", opp_ru:"",
+    ex_en:'She is a <b>smart</b> student.', ex_ru:"Она умная студентка." },
+  { cat:"personality", en:"shy", ph:"/ʃaɪ/", ru:"застенчивый", note:"", emoji:"🙈", color:"#FCE7F3",
+    opp:"confident", opp_ru:"уверенный",
+    ex_en:'My sister is <b>shy</b> with new people.', ex_ru:"Моя сестра застенчива с новыми людьми." },
+  { cat:"personality", en:"confident", ph:"/ˈkɒnfɪdənt/", ru:"уверенный", note:"", emoji:"😎", color:"#FCE7F3",
+    opp:"shy", opp_ru:"застенчивый",
+    ex_en:'He is <b>confident</b> when he speaks.', ex_ru:"Он уверен, когда говорит." },
+  { cat:"personality", en:"quiet", ph:"/ˈkwaɪət/", ru:"тихий / спокойный", note:"о человеке", emoji:"🤫", color:"#FCE7F3",
+    opp:"loud", opp_ru:"шумный",
+    ex_en:'She is a <b>quiet</b> girl.', ex_ru:"Она тихая девушка." },
+
+  // ═══ MOOD (настроение) ═══
+  { cat:"mood", en:"happy", ph:"/ˈhæpi/", ru:"счастливый", note:"", emoji:"😃", color:"#EDE9FE",
+    opp:"sad", opp_ru:"грустный",
+    ex_en:'She looks <b>happy</b> today.', ex_ru:"Сегодня она выглядит счастливой." },
+  { cat:"mood", en:"serious", ph:"/ˈsɪəriəs/", ru:"серьёзный", note:"", emoji:"😐", color:"#EDE9FE",
+    opp:"funny", opp_ru:"смешной",
+    ex_en:'He is always <b>serious</b> at work.', ex_ru:"Он всегда серьёзен на работе." },
+  { cat:"mood", en:"tired", ph:"/ˈtaɪəd/", ru:"уставший", note:"", emoji:"😴", color:"#EDE9FE",
+    opp:"energetic", opp_ru:"энергичный",
+    ex_en:'You look <b>tired</b> after work.', ex_ru:"Ты выглядишь уставшим после работы." },
+  { cat:"mood", en:"calm", ph:"/kɑːm/", ru:"спокойный", note:"", emoji:"😌", color:"#EDE9FE",
+    opp:"nervous", opp_ru:"нервный",
+    ex_en:'She is always <b>calm</b>.', ex_ru:"Она всегда спокойна." },
+];
+
+let currentFilter = 'all';
+let deck = VOCAB.map((_,i) => i);
+let idx = 0;
+let starred = new Set();
+let marks = {};
+
+function filterBy(cat) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.cat === cat);
+  });
+  deck = VOCAB.map((_,i)=>i).filter(i => cat === 'all' || VOCAB[i].cat === cat);
+  idx = 0;
+  renderCard();
+}
+
+function renderCard() {
+  const card = document.getElementById('card');
+  const finished = document.getElementById('finished');
+
+  if (idx >= deck.length) {
+    card.style.display = 'none';
+    finished.classList.add('visible');
+    updateFinishedStats();
+    document.getElementById('prev-btn').disabled = true;
+    document.getElementById('next-btn').disabled = true;
+    return;
+  }
+
+  card.style.display = 'block';
+  finished.classList.remove('visible');
+  card.classList.remove('flipped');
+
+  const item = VOCAB[deck[idx]];
+
+  document.getElementById('card-num').textContent = '№ ' + String(idx + 1).padStart(2, '0');
+  document.getElementById('card-num-back').textContent = '№ ' + String(idx + 1).padStart(2, '0');
+  document.getElementById('visual-emoji').textContent = item.emoji;
+  document.getElementById('visual-bg').style.background = item.color;
+  document.getElementById('word-en').textContent = item.en;
+  document.getElementById('word-phonetic').textContent = item.ph;
+
+  // Opposite hint on front
+  const oppHint = document.getElementById('opposite-hint');
+  if (item.opp) {
+    oppHint.textContent = '↔ opposite: ' + item.opp;
+  } else {
+    oppHint.textContent = '';
+  }
+
+  // Category tag
+  const catTag = document.getElementById('cat-tag');
+  const catNames = { size:'Size', hair:'Hair', age:'Age', personality:'Personality', mood:'Mood' };
+  catTag.className = 'cat-tag cat-' + item.cat;
+  catTag.textContent = catNames[item.cat];
+
+  document.getElementById('translation-ru').textContent = item.ru;
+  document.getElementById('translation-note').textContent = item.note || '';
+  document.getElementById('example-en').innerHTML = item.ex_en;
+  document.getElementById('example-ru').textContent = item.ex_ru;
+
+  // Opposite block on back
+  const oppBlock = document.getElementById('opposite-block');
+  if (item.opp) {
+    oppBlock.style.display = 'flex';
+    document.getElementById('opposite-word').textContent = item.opp;
+    document.getElementById('opposite-ru').textContent = '— ' + item.opp_ru;
+  } else {
+    oppBlock.style.display = 'none';
+  }
+
+  const starBtn = document.getElementById('star-btn');
+  if (starred.has(deck[idx])) {
+    starBtn.classList.add('starred');
+    starBtn.textContent = '★';
+  } else {
+    starBtn.classList.remove('starred');
+    starBtn.textContent = '☆';
+  }
+
+  document.getElementById('progress-stats').textContent = (idx + 1) + ' / ' + deck.length;
+  document.getElementById('progress-fill').style.width = ((idx + 1) / deck.length * 100) + '%';
+  document.getElementById('prev-btn').disabled = (idx === 0);
+  document.getElementById('next-btn').disabled = false;
+}
+
+function flipCard(e) {
+  if (e) e.stopPropagation();
+  document.getElementById('card').classList.toggle('flipped');
+}
+
+function nextCard() {
+  idx++;
+  if (idx > deck.length) idx = deck.length;
+  renderCard();
+}
+
+function prevCard() {
+  if (idx > 0) { idx--; renderCard(); }
+}
+
+function shuffleDeck() {
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  idx = 0;
+  renderCard();
+}
+
+function toggleStar(e) {
+  e.stopPropagation();
+  const wordIdx = deck[idx];
+  if (starred.has(wordIdx)) starred.delete(wordIdx);
+  else starred.add(wordIdx);
+  renderCard();
+}
+
+function markCard(type, e) {
+  e.stopPropagation();
+  marks[deck[idx]] = type;
+  setTimeout(nextCard, 150);
+}
+
+function speakWord(e) {
+  if (e) e.stopPropagation();
+  const word = VOCAB[deck[idx]].en;
+  const btn = document.getElementById('audio-btn');
+  if ('speechSynthesis' in window) {
+    speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(word);
+    utter.lang = 'en-US';
+    utter.rate = 0.85;
+    btn.classList.add('speaking');
+    utter.onend = () => btn.classList.remove('speaking');
+    speechSynthesis.speak(utter);
+  }
+}
+
+function restartDeck() {
+  idx = 0;
+  marks = {};
+  renderCard();
+}
+
+function updateFinishedStats() {
+  let known = 0, learning = 0;
+  Object.values(marks).forEach(m => {
+    if (m === 'known') known++;
+    else if (m === 'learning') learning++;
+  });
+  document.getElementById('known-count').textContent = known;
+  document.getElementById('learning-count').textContent = learning;
+}
+
+function initCounts() {
+  document.getElementById('count-all').textContent = VOCAB.length;
+  ['size','hair','age','personality','mood'].forEach(cat => {
+    const count = VOCAB.filter(v => v.cat === cat).length;
+    document.getElementById('count-' + cat).textContent = count;
+  });
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); nextCard(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); prevCard(); }
+  else if (e.key === ' ') { e.preventDefault(); flipCard(); }
+  else if (e.key === 's' || e.key === 'S') { e.preventDefault(); speakWord(); }
+});
+
+initCounts();
+renderCard();
+</script>
+</body>
+</html>
